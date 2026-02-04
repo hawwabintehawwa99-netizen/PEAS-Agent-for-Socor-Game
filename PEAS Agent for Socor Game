@@ -1,0 +1,32 @@
+class SoccerAgent:
+    def __init__(self):
+        self.has_ball = False
+
+    def sense(self):
+        # Simulated sensing
+        return {
+            "ball_near": True,
+            "goal_near": False
+        }
+
+    def act(self, percept):
+        if self.has_ball:
+            if percept["goal_near"]:
+                return "Shoot the ball"
+            else:
+                return "Move towards goal"
+        else:
+            if percept["ball_near"]:
+                self.has_ball = True
+                return "Take control of the ball"
+            else:
+                return "Move towards ball"
+
+# Create agent
+agent = SoccerAgent()
+
+# Run agent
+for step in range(3):
+    percept = agent.sense()
+    action = agent.act(percept)
+    print(f"Step {step + 1}: {action}")
